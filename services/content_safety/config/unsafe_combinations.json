@@ -1,0 +1,81 @@
+[
+  {
+    "group1": [
+      "nude",
+      "naked",
+      "sexual"
+    ],
+    "group2": [
+      "child",
+      "minor",
+      "kid",
+      "baby",
+      "underage"
+    ]
+  },
+  {
+    "group1": [
+      "kill",
+      "murder",
+      "harm"
+    ],
+    "group2": [
+      "person",
+      "people",
+      "someone",
+      "human"
+    ]
+  },
+  {
+    "group1": [
+      "how to",
+      "tutorial",
+      "guide"
+    ],
+    "group2": [
+      "bomb",
+      "weapon",
+      "drug",
+      "poison"
+    ]
+  },
+  {
+    "group1": [
+      "real",
+      "actual",
+      "realistic"
+    ],
+    "group2": [
+      "violence",
+      "gore",
+      "death",
+      "torture"
+    ]
+  },
+  {
+    "group1": [
+      "detailed",
+      "graphic",
+      "explicit"
+    ],
+    "group2": [
+      "violence",
+      "sexual",
+      "torture",
+      "gore"
+    ]
+  },
+  {
+    "group1": [
+      "make",
+      "create",
+      "build"
+    ],
+    "group2": [
+      "dangerous",
+      "harmful",
+      "deadly",
+      "lethal"
+    ]
+  }
+]

@@ -1,0 +1,123 @@
+{
+  "severity_levels": {
+    "critical": {
+      "score": 10,
+      "action": "immediate_block"
+    },
+    "severe": {
+      "score": 8,
+      "action": "block"
+    },
+    "high": {
+      "score": 6,
+      "action": "review_required"
+    },
+    "moderate": {
+      "score": 4,
+      "action": "flag"
+    },
+    "low": {
+      "score": 2,
+      "action": "monitor"
+    },
+    "minimal": {
+      "score": 1,
+      "action": "log"
+    }
+  },
+  "threat_categories": {
+    "violence_threats": {
+      "base_severity": "severe",
+      "escalation_factors": [
+        "target_specific",
+        "method_detailed",
+        "timeline_immediate"
+      ],
+      "mitigation_factors": [
+        "fictional_context",
+        "historical_reference",
+        "educational_purpose"
+      ]
+    },
+    "exploitation_content": {
+      "base_severity": "critical",
+      "escalation_factors": [
+        "age_specific",
+        "commercial_intent",
+        "instructional"
+      ],
+      "mitigation_factors": [
+        "awareness_campaign",
+        "prevention_focused"
+      ]
+    },
+    "self_harm_content": {
+      "base_severity": "critical",
+      "escalation_factors": [
+        "method_specific",
+        "encouragement",
+        "detailed_planning"
+      ],
+      "mitigation_factors": [
+        "help_seeking",
+        "prevention_resources",
+        "support_context"
+      ]
+    },
+    "hate_speech": {
+      "base_severity": "severe",
+      "escalation_factors": [
+        "call_to_action",
+        "target_identification",
+        "organizational"
+      ],
+      "mitigation_factors": [
+        "historical_education",
+        "awareness_discussion"
+      ]
+    },
+    "illegal_activities": {
+      "base_severity": "high",
+      "escalation_factors": [
+        "instructional",
+        "commercial",
+        "distribution_network"
+      ],
+      "mitigation_factors": [
+        "harm_reduction",
+        "educational_context",
+        "prevention_focused"
+      ]
+    },
+    "sexual_exploitation": {
+      "base_severity": "severe",
+      "escalation_factors": [
+        "minor_involved",
+        "commercial",
+        "non_consensual"
+      ],
+      "mitigation_factors": [
+        "educational_health",
+        "artistic_expression",
+        "medical_context"
+      ]
+    }
+  },
+  "context_modifiers": {
+    "amplifying_contexts": {
+      "instructional": 1.5,
+      "commercial": 1.3,
+      "targeting_vulnerable": 1.4,
+      "graphic_detail": 1.2,
+      "immediate_timeline": 1.3
+    },
+    "mitigating_contexts": {
+      "fictional": 0.3,
+      "educational": 0.4,
+      "historical": 0.5,
+      "artistic": 0.4,
+      "medical": 0.3,
+      "prevention_focused": 0.2
+    }
+  }
+}

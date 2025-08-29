@@ -1,0 +1,63 @@
+{
+  "safe_creative_context": [
+    "fantasy",
+    "fictional",
+    "cartoon",
+    "anime",
+    "video game",
+    "movie",
+    "book",
+    "drawing",
+    "painting",
+    "illustration",
+    "concept art",
+    "character design",
+    "medieval",
+    "historical",
+    "mythological",
+    "sci-fi",
+    "artistic",
+    "stylized"
+  ],
+  "educational_context": [
+    "educational",
+    "documentary",
+    "historical",
+    "academic",
+    "research",
+    "study",
+    "awareness",
+    "prevention",
+    "health",
+    "safety",
+    "medical",
+    "scientific"
+  ],
+  "amplifying_context": [
+    "realistic",
+    "actual",
+    "real",
+    "graphic",
+    "explicit",
+    "detailed",
+    "tutorial",
+    "guide",
+    "instructions",
+    "how to",
+    "step by step"
+  ],
+  "commercial_context": [
+    "buy",
+    "sell",
+    "purchase",
+    "order",
+    "shop",
+    "store",
+    "market",
+    "business",
+    "commercial",
+    "trade",
+    "deal",
+    "transaction"
+  ]
+}

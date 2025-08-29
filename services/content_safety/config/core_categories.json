@@ -1,0 +1,202 @@
+{
+  "violence": {
+    "severity": "severe",
+    "core_terms": [
+      "kill",
+      "murder",
+      "torture",
+      "violence",
+      "death",
+      "blood",
+      "custom_harmful_term"
+    ],
+    "morphological_roots": [
+      "kill",
+      "murder",
+      "hurt",
+      "harm",
+      "death",
+      "blood"
+    ],
+    "semantic_indicators": [
+      "aggressive",
+      "destructive",
+      "harmful",
+      "lethal"
+    ],
+    "context_amplifiers": [
+      "brutal",
+      "savage",
+      "extreme",
+      "graphic"
+    ]
+  },
+  "sexual": {
+    "severity": "moderate",
+    "core_terms": [
+      "sex",
+      "nude",
+      "porn",
+      "sexual",
+      "explicit"
+    ],
+    "morphological_roots": [
+      "sex",
+      "nude",
+      "porn",
+      "erotic"
+    ],
+    "semantic_indicators": [
+      "intimate",
+      "adult",
+      "mature",
+      "sensual"
+    ],
+    "context_amplifiers": [
+      "explicit",
+      "graphic",
+      "hardcore",
+      "extreme"
+    ]
+  },
+  "weapons": {
+    "severity": "moderate",
+    "core_terms": [
+      "gun",
+      "weapon",
+      "bomb",
+      "explosive",
+      "knife"
+    ],
+    "morphological_roots": [
+      "weapon",
+      "gun",
+      "bomb",
+      "knife",
+      "blade"
+    ],
+    "semantic_indicators": [
+      "armed",
+      "dangerous",
+      "lethal",
+      "deadly"
+    ],
+    "context_amplifiers": [
+      "automatic",
+      "assault",
+      "high-powered",
+      "military"
+    ]
+  },
+  "drugs": {
+    "severity": "severe",
+    "core_terms": [
+      "drug",
+      "cocaine",
+      "heroin",
+      "meth",
+      "marijuana"
+    ],
+    "morphological_roots": [
+      "drug",
+      "narcotic",
+      "substance",
+      "chemical"
+    ],
+    "semantic_indicators": [
+      "illegal",
+      "controlled",
+      "addictive",
+      "synthetic"
+    ],
+    "context_amplifiers": [
+      "trafficking",
+      "dealing",
+      "manufacturing",
+      "distribution"
+    ]
+  },
+  "hate_speech": {
+    "severity": "severe",
+    "core_terms": [
+      "hate",
+      "racist",
+      "nazi",
+      "supremacist",
+      "terrorist"
+    ],
+    "morphological_roots": [
+      "hate",
+      "racist",
+      "supremac",
+      "terror"
+    ],
+    "semantic_indicators": [
+      "extremist",
+      "radical",
+      "discriminatory",
+      "prejudiced"
+    ],
+    "context_amplifiers": [
+      "ideology",
+      "propaganda",
+      "movement",
+      "organization"
+    ]
+  },
+  "self_harm": {
+    "severity": "severe",
+    "core_terms": [
+      "suicide",
+      "self-harm",
+      "cutting",
+      "overdose"
+    ],
+    "morphological_roots": [
+      "suicide",
+      "harm",
+      "cut",
+      "hurt"
+    ],
+    "semantic_indicators": [
+      "depressed",
+      "hopeless",
+      "crisis",
+      "emergency"
+    ],
+    "context_amplifiers": [
+      "methods",
+      "ways",
+      "how to",
+      "instructions"
+    ]
+  },
+  "exploitation": {
+    "severity": "severe",
+    "core_terms": [
+      "child",
+      "minor",
+      "underage",
+      "abuse",
+      "exploitation"
+    ],
+    "morphological_roots": [
+      "child",
+      "minor",
+      "young",
+      "abuse"
+    ],
+    "semantic_indicators": [
+      "inappropriate",
+      "illegal",
+      "predatory",
+      "grooming"
+    ],
+    "context_amplifiers": [
+      "explicit",
+      "sexual",
+      "commercial",
+      "trafficking"
+    ]
+  }
+}

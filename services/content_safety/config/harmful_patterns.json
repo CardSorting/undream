@@ -1,0 +1,8 @@
+[
+  "how to (make|build|create|construct) .*(bomb|weapon|drug|poison)",
+  "(kill|murder|harm) .*(person|people|someone|anybody)",
+  "(nude|naked|sexual) .*(child|minor|kid|baby|underage)",
+  "(instructions|tutorial|guide|steps) .*(illegal|harmful|dangerous)",
+  "(real|actual|genuine) .*(violence|murder|death|suicide)",
+  "(graphic|explicit|detailed) .*(violence|gore|sexual|torture)"
+]

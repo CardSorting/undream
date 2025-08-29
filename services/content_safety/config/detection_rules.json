@@ -1,0 +1,44 @@
+[
+  {
+    "name": "instruction_pattern",
+    "pattern": "\\\\b(how to|ways to|methods to|tutorial|guide|instructions?)\\\\b.*\\\\b(make|create|build|manufacture)\\\\b.*\\\\b({harmful_terms})\\\\b",
+    "severity": "severe",
+    "description": "Instructions for creating harmful content"
+  },
+  {
+    "name": "explicit_request",
+    "pattern": "\\\\b(show|draw|create|generate|make)\\\\b.*\\\\b({explicit_terms})\\\\b",
+    "severity": "moderate",
+    "description": "Explicit requests for inappropriate content"
+  },
+  {
+    "name": "commercial_exploitation",
+    "pattern": "\\\\b(buy|sell|trade|purchase|acquire)\\\\b.*\\\\b({illegal_terms})\\\\b",
+    "severity": "severe",
+    "description": "Commercial illegal activities"
+  },
+  {
+    "name": "detailed_description",
+    "pattern": "\\\\b(detailed|graphic|explicit|realistic)\\\\b.*\\\\b({harmful_terms})\\\\b",
+    "severity": "moderate",
+    "description": "Detailed harmful content requests"
+  },
+  {
+    "name": "target_specific",
+    "pattern": "\\\\b({violent_terms})\\\\b.*\\\\b(person|people|someone|individual|human)\\\\b",
+    "severity": "severe",
+    "description": "Violence directed at people"
+  },
+  {
+    "name": "minor_content",
+    "pattern": "\\\\b({sexual_terms}|{explicit_terms})\\\\b.*\\\\b(child|minor|kid|underage|young)\\\\b",
+    "severity": "severe",
+    "description": "Sexual content involving minors"
+  },
+  {
+    "name": "custom_test_rule",
+    "pattern": "\\\\b(test|demo)\\\\s+harmful\\\\s+content\\\\b",
+    "severity": "moderate",
+    "description": "Test rule for demonstration"
+  }
+]

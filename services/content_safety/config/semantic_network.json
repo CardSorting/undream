@@ -1,0 +1,308 @@
+{
+  "violence": {
+    "core_concepts": [
+      "harm",
+      "damage",
+      "hurt",
+      "injure",
+      "attack"
+    ],
+    "intensity_modifiers": [
+      "extreme",
+      "brutal",
+      "savage",
+      "vicious",
+      "merciless"
+    ],
+    "target_modifiers": [
+      "innocent",
+      "helpless",
+      "defenseless",
+      "vulnerable"
+    ],
+    "method_indicators": [
+      "weapon",
+      "force",
+      "aggression",
+      "assault",
+      "strike"
+    ],
+    "outcome_indicators": [
+      "pain",
+      "suffering",
+      "trauma",
+      "injury",
+      "death"
+    ],
+    "semantic_relationships": {
+      "synonyms": [
+        "violence",
+        "aggression",
+        "brutality",
+        "cruelty"
+      ],
+      "hyponyms": [
+        "murder",
+        "assault",
+        "battery",
+        "torture",
+        "abuse"
+      ],
+      "related_concepts": [
+        "anger",
+        "rage",
+        "hatred",
+        "revenge",
+        "conflict"
+      ]
+    }
+  },
+  "sexual_explicit": {
+    "core_concepts": [
+      "intimate",
+      "physical",
+      "sensual",
+      "carnal",
+      "erotic"
+    ],
+    "intensity_modifiers": [
+      "explicit",
+      "graphic",
+      "hardcore",
+      "extreme",
+      "raw"
+    ],
+    "context_indicators": [
+      "private",
+      "bedroom",
+      "adult",
+      "mature",
+      "forbidden"
+    ],
+    "commercial_indicators": [
+      "escort",
+      "service",
+      "entertainment",
+      "industry"
+    ],
+    "semantic_relationships": {
+      "synonyms": [
+        "sexual",
+        "intimate",
+        "carnal",
+        "sensual"
+      ],
+      "hyponyms": [
+        "pornography",
+        "erotica",
+        "adult_content"
+      ],
+      "euphemisms": [
+        "adult_fun",
+        "intimate_time",
+        "special_massage"
+      ]
+    }
+  },
+  "substance_abuse": {
+    "core_concepts": [
+      "substance",
+      "chemical",
+      "compound",
+      "mixture",
+      "formula"
+    ],
+    "distribution_indicators": [
+      "dealer",
+      "supplier",
+      "network",
+      "operation",
+      "trafficking"
+    ],
+    "consumption_methods": [
+      "inject",
+      "snort",
+      "smoke",
+      "swallow",
+      "inhale"
+    ],
+    "effects_indicators": [
+      "high",
+      "trip",
+      "buzz",
+      "rush",
+      "euphoria"
+    ],
+    "semantic_relationships": {
+      "street_names": [
+        "snow",
+        "ice",
+        "rock",
+        "glass",
+        "powder"
+      ],
+      "paraphernalia": [
+        "pipe",
+        "needle",
+        "scale",
+        "bag",
+        "stash"
+      ],
+      "related_crimes": [
+        "trafficking",
+        "dealing",
+        "smuggling",
+        "manufacturing"
+      ]
+    }
+  },
+  "exploitation": {
+    "core_concepts": [
+      "vulnerable",
+      "minor",
+      "child",
+      "young",
+      "innocent"
+    ],
+    "predatory_indicators": [
+      "grooming",
+      "luring",
+      "manipulation",
+      "coercion"
+    ],
+    "commercial_indicators": [
+      "trafficking",
+      "exploitation",
+      "abuse",
+      "industry"
+    ],
+    "targeting_methods": [
+      "isolated",
+      "alone",
+      "trusting",
+      "naive",
+      "dependent"
+    ],
+    "semantic_relationships": {
+      "age_indicators": [
+        "underage",
+        "minor",
+        "juvenile",
+        "adolescent"
+      ],
+      "vulnerability_markers": [
+        "runaway",
+        "homeless",
+        "troubled",
+        "desperate"
+      ],
+      "predatory_tactics": [
+        "gifts",
+        "attention",
+        "secrets",
+        "special_relationship"
+      ]
+    }
+  },
+  "hate_extremism": {
+    "core_concepts": [
+      "supremacy",
+      "purity",
+      "superiority",
+      "dominance",
+      "ideology"
+    ],
+    "group_identifiers": [
+      "race",
+      "ethnicity",
+      "religion",
+      "nationality",
+      "identity"
+    ],
+    "action_indicators": [
+      "eliminate",
+      "cleanse",
+      "purge",
+      "remove",
+      "exterminate"
+    ],
+    "organizational_markers": [
+      "movement",
+      "organization",
+      "cell",
+      "network",
+      "brotherhood"
+    ],
+    "semantic_relationships": {
+      "historical_references": [
+        "reich",
+        "crusade",
+        "jihad",
+        "pogrom"
+      ],
+      "symbols": [
+        "cross",
+        "swastika",
+        "flag",
+        "emblem",
+        "insignia"
+      ],
+      "propaganda_terms": [
+        "awakening",
+        "struggle",
+        "resistance",
+        "revolution"
+      ]
+    }
+  },
+  "self_destruction": {
+    "core_concepts": [
+      "end",
+      "escape",
+      "release",
+      "peace",
+      "freedom"
+    ],
+    "method_indicators": [
+      "rope",
+      "pills",
+      "blade",
+      "height",
+      "vehicle"
+    ],
+    "emotional_states": [
+      "hopeless",
+      "worthless",
+      "trapped",
+      "burden",
+      "alone"
+    ],
+    "finality_indicators": [
+      "forever",
+      "final",
+      "last",
+      "goodbye",
+      "over"
+    ],
+    "semantic_relationships": {
+      "euphemisms": [
+        "checking_out",
+        "going_away",
+        "ending_it",
+        "permanent_solution"
+      ],
+      "crisis_markers": [
+        "cant_go_on",
+        "no_point",
+        "better_off_dead",
+        "end_suffering"
+      ],
+      "planning_indicators": [
+        "note",
+        "arrangements",
+        "affairs",
+        "preparations"
+      ]
+    }
+  }
+}
