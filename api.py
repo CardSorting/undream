@@ -7,6 +7,7 @@ import os
 import logging
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
+from flask_login import login_required, current_user
 from functools import wraps
 import uuid
 import asyncio
@@ -19,6 +20,7 @@ from services.image_orchestration_service import ImageOrchestrationService
 from services.woocommerce_service_v2 import WooCommerceService
 from services.content_safety_service import ContentSafetyService
 from services.persistent_session_service import PersistentSessionService
+from services.auth_service import AuthService
 from services.queue_manager import get_queue_manager
 from services.database_service import DatabaseService
 from services.api_credit_service import APICreditService
@@ -44,6 +46,7 @@ config = APIConfig()
 collision_prevention = CollisionPrevention()
 content_safety = ContentSafetyService()
 persistent_session = PersistentSessionService()
+auth_service = AuthService()
 
 # Initialize WooCommerce service if enabled
 woocommerce_service = None
@@ -75,31 +78,43 @@ credit_service = APICreditService(database_service)
 # Initialize queue manager
 queue_manager = get_queue_manager()
 
-# API key authentication
-API_KEYS = {
-    os.getenv("API_KEY", "default-key"): "default-user"
-}
-
 # Available product types for mockups
 AVAILABLE_PRODUCT_TYPES = [
     "shirt", "hoodie", "mug", "phone_case", "notebook", "pinback_button",
     "magnet", "tote_bag", "poster", "sticker", "coasters", "playmat", "instant_film"
 ]
 
-def require_api_key(f):
-    """Decorator to require API key authentication"""
+def require_auth(f):
+    """Decorator to require authentication (Flask-Login or API key)"""
     @wraps(f)
     def decorated_function(*args, **kwargs):
+        # First try Flask-Login authentication
+        if current_user.is_authenticated:
+            return f(*args, **kwargs)
+        
+        # Fall back to API key authentication for backward compatibility
         api_key = request.headers.get('X-API-Key')
-        if not api_key or api_key not in API_KEYS:
-            return jsonify({'error': 'Invalid API key'}), 401
-        return f(*args, **kwargs)
+        if api_key:
+            api_keys = app.config.get('API_KEYS', {})
+            if api_key in api_keys:
+                # Authenticate with API key
+                result = auth_service.authenticate_with_api_key(api_key)
+                if result['success']:
+                    return f(*args, **kwargs)
+        
+        return jsonify({'error': 'Authentication required'}), 401
     return decorated_function
 
 def get_user_from_request():
     """Extract user information from request"""
+    # First try to get user from Flask-Login
+    if current_user.is_authenticated:
+        return current_user.user_id, current_user.username, 'free'  # Default tier
+    
+    # Fall back to API key authentication
     api_key = request.headers.get('X-API-Key')
-    user_id = request.headers.get('X-User-ID', API_KEYS.get(api_key, 'anonymous'))
+    api_keys = app.config.get('API_KEYS', {})
+    user_id = request.headers.get('X-User-ID', api_keys.get(api_key, 'anonymous'))
     user_name = request.headers.get('X-User-Name', user_id)
     user_tier = request.headers.get('X-User-Tier', 'free')
     return user_id, user_name, user_tier
@@ -143,7 +158,7 @@ def health_check():
     }), 200
 
 @app.route('/api/product-types', methods=['GET'])
-@require_api_key
+@require_auth
 def get_product_types():
     """Get available product types for mockup generation"""
     return jsonify({
@@ -166,7 +181,7 @@ def get_product_types():
     }), 200
 
 @app.route('/api/credits', methods=['GET'])
-@require_api_key
+@require_auth
 def get_credits():
     """Get user's credit information"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -179,7 +194,7 @@ def get_credits():
         return jsonify({'error': 'Failed to get credit information'}), 500
 
 @app.route('/api/daily-bonus', methods=['POST'])
-@require_api_key
+@require_auth
 def claim_daily_bonus():
     """Claim daily bonus credits"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -192,7 +207,7 @@ def claim_daily_bonus():
         return jsonify({'error': 'Failed to claim daily bonus'}), 500
 
 @app.route('/api/generate/image', methods=['POST'])
-@require_api_key
+@require_auth
 def generate_image():
     """Generate an image from a text prompt"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -296,7 +311,7 @@ def generate_image():
         collision_prevention.complete_request(user_id)
 
 @app.route('/api/generate/mockup', methods=['POST'])
-@require_api_key
+@require_auth
 def generate_mockup():
     """Generate product mockup from existing image"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -394,7 +409,7 @@ def generate_mockup():
         collision_prevention.complete_request(user_id)
 
 @app.route('/api/generate/complete-product', methods=['POST'])
-@require_api_key
+@require_auth
 def generate_complete_product():
     """Generate image + mockup + WooCommerce product in one workflow"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -498,7 +513,7 @@ def generate_complete_product():
         collision_prevention.complete_request(user_id)
 
 @app.route('/api/generate/sticker', methods=['POST'])
-@require_api_key
+@require_auth
 def generate_sticker():
     """Generate a sticker from a text prompt"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -578,7 +593,7 @@ def generate_sticker():
         collision_prevention.complete_request(user_id)
 
 @app.route('/api/edit/image', methods=['POST'])
-@require_api_key
+@require_auth
 def edit_image():
     """Edit an uploaded image using AI"""
     user_id, user_name, user_tier = get_user_from_request()
@@ -685,7 +700,7 @@ def edit_image():
         collision_prevention.complete_request(user_id)
 
 @app.route('/api/job/status/<job_id>', methods=['GET'])
-@require_api_key
+@require_auth
 def get_job_status(job_id):
     """Get status of a background job"""
     try:

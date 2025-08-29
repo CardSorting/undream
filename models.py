@@ -8,21 +8,28 @@ from datetime import datetime, timezone
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import Column, Integer, String, Text, DateTime, Boolean, LargeBinary, JSON
+from flask_login import UserMixin
+from werkzeug.security import generate_password_hash, check_password_hash
 
 class Base(DeclarativeBase):
     pass
 
 db = SQLAlchemy(model_class=Base)
 
-class User(db.Model):
-    """User model to track API users"""
+class User(db.Model, UserMixin):
+    """User model to track API users with authentication"""
     __tablename__ = 'users'
     
     id = Column(Integer, primary_key=True)
     user_id = Column(String(100), unique=True, nullable=False, index=True)  # Changed from discord_id
     username = Column(String(100), nullable=False)
+    email = Column(String(120), unique=True, nullable=False, index=True)
+    password_hash = Column(String(255), nullable=False)
+    is_active = Column(Boolean, default=True)
+    is_verified = Column(Boolean, default=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     last_active = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    last_login = Column(DateTime, nullable=True)
     
     # User preferences
     preferred_aspect_ratio = Column(String(10), default='16:9')
@@ -56,6 +63,18 @@ class User(db.Model):
     referral_count = Column(Integer, default=0)  # How many users they've referred
     referral_bonus_credits = Column(Integer, default=0)  # Credits earned from referrals
     referral_code = Column(String(10), unique=True, default=None)  # User's unique referral code
+    
+    def set_password(self, password):
+        """Hash and set the user's password"""
+        self.password_hash = generate_password_hash(password)
+    
+    def check_password(self, password):
+        """Check if the provided password matches the stored hash"""
+        return check_password_hash(self.password_hash, password)
+    
+    def get_id(self):
+        """Return the user ID as a string for Flask-Login"""
+        return str(self.id)
     
     def __repr__(self):
         return f'<User {self.username}:{self.user_id}>'

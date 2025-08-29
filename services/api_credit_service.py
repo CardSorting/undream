@@ -1,5 +1,5 @@
 """
-API Credit Service - Discord-free version
+API Credit Service
 Monthly credit allocation based on subscription pricing
 """
 

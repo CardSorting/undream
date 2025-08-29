@@ -1,7 +1,7 @@
 import logging
 from typing import Optional, Dict, Tuple, List
 from .image_generation_service import ImageGenerationService
-from .session_management_service import SessionManagementService
+from .auth_service import AuthService
 from .metadata_service import MetadataService
 from .image_editing_service import ImageEditingService
 from .image_editing_adapter import ImageEditingAdapter
@@ -28,7 +28,7 @@ class ImageOrchestrationService:
         """
         # Initialize specialized services
         self.generation_service = ImageGenerationService(openai_api_key)
-        self.session_service = SessionManagementService()
+        self.auth_service = AuthService()
         self.metadata_service = MetadataService()
         
         # Use FAL AI for image editing and mockup generation
@@ -60,30 +60,30 @@ class ImageOrchestrationService:
             return self.woocommerce_service.wordpress_media_service
         return None
     
-    async def create_new_image(self, user_id: int, channel_id: int, prompt: str, 
+    async def create_new_image(self, user_id: int, prompt: str, session_id: str = None, 
                               user_name: str = None, aspect_ratio: str = "16:9") -> Tuple[Optional[bytes], Optional[Dict], bool]:
         """
         Create a fresh new image using the generation service
         
         Args:
-            user_id: Discord user ID
-            channel_id: Discord channel ID
+            user_id: User ID
+            session_id: Session ID (if None, will generate one)
             prompt: User's image prompt
-            user_name: Discord user name for WooCommerce sync
+            user_name: User name for WooCommerce sync
             aspect_ratio: Image aspect ratio
             
         Returns:
             Tuple of (image_bytes, metadata, is_edit)
         """
         # Create new session
-        session_id = self.session_service.create_session(user_id, channel_id, prompt)
+        session_id = self.auth_service.create_session(user_id, session_id, prompt)
         
         # Generate new image
         image_result = await self.generation_service.generate_new_image(prompt, aspect_ratio)
         
         # Check if image_result contains an error instead of image data
         if image_result and 'error' in image_result:
-            # Return error information for Discord bot to display
+            # Return error information for API client to display
             error_metadata = {
                 'error': image_result.get('error'),
                 'message': image_result.get('message', 'Image generation failed'),
@@ -121,10 +121,10 @@ class ImageOrchestrationService:
         Apply a style transformation to create a new styled image
         
         Args:
-            user_id: Discord user ID
+            user_id: User ID
             original_prompt: Original image prompt
             style: Style to apply
-            user_name: Discord user name for WooCommerce sync
+            user_name: User name for WooCommerce sync
             
         Returns:
             Tuple of (image_bytes, metadata, is_edit)
@@ -156,8 +156,8 @@ class ImageOrchestrationService:
         Edit an image using reference images and optional mask
         
         Args:
-            user_id: Discord user ID
-            channel_id: Discord channel ID
+            user_id: User ID
+            channel_id: Channel ID
             prompt: Edit instruction
             reference_images: List of image data dicts
             mask_file_id: Optional mask file ID for inpainting
@@ -202,10 +202,10 @@ class ImageOrchestrationService:
     
     async def process_attachments(self, attachments) -> Tuple[List[Dict], Optional[str]]:
         """
-        Process Discord attachments for image editing
+        Process image attachments for image editing
         
         Args:
-            attachments: List of Discord attachment objects
+            attachments: List of image attachment objects
             
         Returns:
             Tuple of (processed_images, error_message)
@@ -213,19 +213,19 @@ class ImageOrchestrationService:
         if not self.editing_service:
             return [], "Image editing service not available - FAL API key required"
         
-        return await self.editing_service.process_discord_attachments(attachments)
+        return await self.editing_service.process_image_attachments(attachments)
     
     async def generate_product_mockups(self, image_bytes: bytes, original_prompt: str, 
                                      user_name: str, user_id: int, product_category: str, 
-                                     discord_username: Optional[str] = None) -> List[Dict]:
+                                     username: Optional[str] = None) -> List[Dict]:
         """
         Generate product mockups for a specific category using the SOLID-compliant system
         
         Args:
             image_bytes: Original generated image bytes
             original_prompt: Original image prompt
-            user_name: Discord user name
-            user_id: Discord user ID
+            user_name: User name
+            user_id: User ID
             product_category: Product category for mockup generation
             
         Returns:
@@ -269,8 +269,8 @@ class ImageOrchestrationService:
         Args:
             base_image_bytes: Original image bytes
             original_prompt: Original prompt used to generate the image
-            user_name: Discord user name
-            user_id: Discord user ID
+            user_name: User name
+            user_id: User ID
             product_category: Product category for mockup
             priority: Priority level for processing
             
@@ -330,8 +330,8 @@ class ImageOrchestrationService:
         Args:
             image_bytes: Product mockup image bytes
             prompt: Original image prompt
-            user_name: Discord user name
-            user_id: Discord user ID
+            user_name: User name
+            user_id: User ID
             product_category: Product category (shirt, hoodie, phone_case, etc.)
         """
         if not self.woocommerce_service:
@@ -365,11 +365,34 @@ class ImageOrchestrationService:
     
     def get_session_info(self, user_id: int, channel_id: int) -> Optional[Dict]:
         """Get information about user's active session"""
-        return self.session_service.get_session_info(user_id, channel_id)
+        session_id = f"channel_{channel_id}"
+        session_obj = self.auth_service.get_session(user_id, session_id)
+        if session_obj:
+            return {
+                'generation_count': session_obj.generation_count,
+                'created_at': session_obj.created_at,
+                'last_activity': session_obj.last_activity,
+                'is_active': session_obj.is_active,
+                'session_id': session_obj.session_id
+            }
+        return None
     
     def end_session(self, user_id: int, channel_id: int) -> Tuple[bool, Optional[Dict]]:
         """End user's editing session"""
-        return self.session_service.end_session(user_id, channel_id)
+        session_id = f"channel_{channel_id}"
+        session_obj = self.auth_service.get_session(user_id, session_id)
+        
+        if not session_obj:
+            return False, None
+        
+        session_info = {
+            'generation_count': session_obj.generation_count,
+            'duration_minutes': (session_obj.last_activity - session_obj.created_at).total_seconds() / 60,
+            'session_id': session_obj.session_id
+        }
+        
+        success = self.auth_service.end_session(user_id, session_id)
+        return success, session_info
     
     async def start_sync_queue(self):
         """Start the WooCommerce sync queue worker (unified queue compatibility)"""
@@ -442,8 +465,8 @@ class ImageOrchestrationService:
         Args:
             main_image_bytes: Main generated image bytes
             prompt: Original image prompt
-            user_name: Discord user name
-            user_id: Discord user ID
+            user_name: User name
+            user_id: User ID
             aspect_ratio: Image aspect ratio
             mockups: List of additional mockup images
             

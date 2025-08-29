@@ -97,12 +97,12 @@ class ImageEditingService:
             logger.error(f"Error in session image editing: {e}")
             return None
     
-    async def process_discord_attachments(self, attachments) -> Tuple[List[Dict], Optional[str]]:
+    async def process_image_attachments(self, attachments) -> Tuple[List[Dict], Optional[str]]:
         """
-        Process Discord attachments for FLUX.1 Kontext image editing
+        Process image attachments for FLUX.1 Kontext image editing
         
         Args:
-            attachments: List of Discord attachment objects
+            attachments: List of image attachment objects with url, filename, size attributes
             
         Returns:
             Tuple of (processed_images, error_message)
@@ -337,10 +337,10 @@ class ImageEditingService:
     
     async def _download_attachment(self, attachment) -> Optional[bytes]:
         """
-        Download Discord attachment
+        Download image attachment
         
         Args:
-            attachment: Discord attachment object
+            attachment: Image attachment object with url attribute
             
         Returns:
             Image bytes or None if failed
@@ -360,10 +360,10 @@ class ImageEditingService:
     
     def _is_valid_image_attachment(self, attachment) -> bool:
         """
-        Check if Discord attachment is a valid image
+        Check if image attachment is valid
         
         Args:
-            attachment: Discord attachment object
+            attachment: Image attachment object with filename, size attributes
             
         Returns:
             True if valid image, False otherwise

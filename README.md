@@ -68,7 +68,21 @@ cp env.example .env
 python -c "from main import app, db; app.app_context().push(); db.create_all()"
 ```
 
-### 4. Start the API
+### 4. Database Migration (If Upgrading)
+
+If you're upgrading from an older version with custom session management:
+
+```bash
+# Run the authentication migration script
+python migrate_auth.py
+
+# This will:
+# - Add new authentication columns to the database
+# - Migrate existing users to the new system
+# - Create a default admin user (admin@example.com / admin123)
+```
+
+### 5. Start the API
 
 ```bash
 # Development server
@@ -80,19 +94,58 @@ python run_api.py
 
 The API will be available at `http://localhost:8000`
 
+### 6. Test the Authentication System
+
+```bash
+# Run the test script to verify everything works
+python test_auth.py
+```
+
 ## 🔑 Authentication
 
-All API endpoints require an API key passed in the `X-API-Key` header:
+The API supports two authentication methods:
+
+### 1. Flask-Login (Recommended)
+Register and login with email/password for full user account features:
+
+```bash
+# Register a new user
+curl -X POST http://localhost:8000/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "username": "john_doe",
+    "email": "john@example.com",
+    "password": "securepassword123"
+  }'
+
+# Login
+curl -X POST http://localhost:8000/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "john@example.com",
+    "password": "securepassword123"
+  }'
+```
+
+### 2. API Key (Backward Compatibility)
+Use API key authentication for existing integrations:
 
 ```bash
 curl -H "X-API-Key: your-api-key-here" http://localhost:8000/api/health
 ```
 
-### Optional Headers
+### Optional Headers (API Key Mode)
 
 - `X-User-ID`: Unique user identifier
 - `X-User-Name`: Display name for the user
 - `X-User-Tier`: Subscription tier (`free`, `supporter`, `supporter_plus`, `super_supporter`)
+
+### User Management Endpoints
+
+- `GET /auth/profile` - Get user profile
+- `PUT /auth/profile` - Update profile
+- `POST /auth/change-password` - Change password
+- `POST /auth/logout` - Logout
 
 ## 🎯 Key API Endpoints
 

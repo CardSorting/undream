@@ -191,7 +191,7 @@ class PersistentSessionService:
         Get user's recent images across all sessions
         
         Args:
-            user_id: Discord user ID
+            user_id: User ID
             limit: Maximum number of images to return
             
         Returns:
@@ -221,8 +221,8 @@ class PersistentSessionService:
         Get current image data for button mockup generation
         
         Args:
-            user_id: Discord user ID
-            channel_id: Discord channel ID
+            user_id: User ID
+            channel_id: Channel ID
             
         Returns:
             Tuple of (image_id, image_bytes, original_prompt) or None
@@ -261,7 +261,7 @@ class PersistentSessionService:
         
         Args:
             original_image_id: ID of original image
-            user_id: Discord user ID
+            user_id: User ID
             product_type: Type of product (shirt, hoodie, etc.)
             mockup_prompt: Mockup generation prompt
             mockup_image_bytes: Generated mockup image data
@@ -299,8 +299,8 @@ class PersistentSessionService:
         Log user interaction for analytics and debugging
         
         Args:
-            user_id: Discord user ID
-            channel_id: Discord channel ID
+            user_id: User ID
+            channel_id: Channel ID
             interaction_type: Type of interaction (image, edit, mockup, button_click)
             query_text: Interaction details
             response_status: Response status
@@ -332,7 +332,7 @@ class PersistentSessionService:
         Check if user is within rate limits
         
         Args:
-            user_id: Discord user ID
+            user_id: User ID
             
         Returns:
             Tuple of (is_allowed, remaining_requests)
@@ -349,7 +349,7 @@ class PersistentSessionService:
         Increment rate limit counter for user
         
         Args:
-            user_id: Discord user ID
+            user_id: User ID
             
         Returns:
             True if incremented successfully
@@ -384,7 +384,7 @@ class PersistentSessionService:
         Get comprehensive user statistics
         
         Args:
-            user_id: Discord user ID
+            user_id: User ID
             
         Returns:
             Dictionary with user statistics
@@ -403,8 +403,8 @@ class PersistentSessionService:
         Synchronous session creation for compatibility with existing code
         
         Args:
-            user_id: Discord user ID
-            channel_id: Discord channel ID
+            user_id: User ID
+            channel_id: Channel ID
             prompt: Initial prompt
             
         Returns:
@@ -428,8 +428,8 @@ class PersistentSessionService:
         Synchronous session retrieval for compatibility
         
         Args:
-            user_id: Discord user ID
-            channel_id: Discord channel ID
+            user_id: User ID
+            channel_id: Channel ID
             
         Returns:
             Session information or None

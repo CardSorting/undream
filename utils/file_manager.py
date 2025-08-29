@@ -20,12 +20,12 @@ class FileManager:
         """
         self.client = OpenAI(api_key=openai_api_key)
     
-    async def download_discord_attachment(self, attachment_url: str) -> Optional[bytes]:
+    async def download_image_attachment(self, attachment_url: str) -> Optional[bytes]:
         """
-        Download a Discord attachment
+        Download an image attachment
         
         Args:
-            attachment_url: URL of the Discord attachment
+            attachment_url: URL of the image attachment
             
         Returns:
             File bytes or None if failed
@@ -122,19 +122,19 @@ class FileManager:
         
         return True, ""
     
-    async def process_discord_attachment(self, attachment) -> tuple[Optional[str], Optional[str], Optional[str]]:
+    async def process_image_attachment(self, attachment) -> tuple[Optional[str], Optional[str], Optional[str]]:
         """
-        Process Discord attachment for OpenAI use
+        Process image attachment for OpenAI use
         
         Args:
-            attachment: Discord attachment object
+            attachment: Image attachment object with url, filename attributes
             
         Returns:
             Tuple of (file_id, base64_string, error_message)
         """
         try:
             # Download the attachment
-            file_bytes = await self.download_discord_attachment(attachment.url)
+            file_bytes = await self.download_image_attachment(attachment.url)
             if not file_bytes:
                 return None, None, "Failed to download attachment"
             
@@ -154,5 +154,5 @@ class FileManager:
             return file_id, base64_string, None
             
         except Exception as e:
-            logger.error(f"Error processing Discord attachment: {e}")
+            logger.error(f"Error processing image attachment: {e}")
             return None, None, f"Error processing attachment: {str(e)}"
